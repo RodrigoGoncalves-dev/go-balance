@@ -1,0 +1,70 @@
+services:
+  lb:
+    build:
+      context: .
+      dockerfile: lb/Dockerfile
+    container_name: lb
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      SERVER_LIST: "http://app1:3001,http://app2:3002,http://app3:3003,http://app4:3004"
+    depends_on:
+      - app1
+      - app2
+      - app3
+      - app4
+    networks:
+      - net
+
+  app1:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: app1
+    ports:
+      - "3001:3001"
+    environment:
+      SERVER_PORT: "3001"
+    networks:
+      - net
+
+  app2:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: app2
+    ports:
+      - "3002:3002"
+    environment:
+      SERVER_PORT: "3002"
+    networks:
+      - net
+
+  app3:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: app3
+    ports:
+      - "3003:3003"
+    environment:
+      SERVER_PORT: "3003"
+    networks:
+      - net
+
+  app4:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: app4
+    ports:
+      - "3004:3004"
+    environment:
+      SERVER_PORT: "3004"
+    networks:
+      - net
+
+networks:
+  net:
+    driver: bridge
