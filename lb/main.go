@@ -2,9 +2,9 @@ package main
 
 import (
 	"fmt"
-	"go-balancer/lb/healthcheck"
-	loadbalancer "go-balancer/lb/load_balancer"
-	serverpool "go-balancer/lb/server-pool"
+	"go-balancer/healthcheck"
+	loadbalancer "go-balancer/load_balancer"
+	serverpool "go-balancer/server-pool"
 	"log"
 	"net/http"
 	"os"

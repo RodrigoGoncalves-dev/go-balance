@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lb
+  namespace: go-balance
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lb
+  template:
+    metadata:
+      labels:
+        app: lb
+    spec:
+      containers:
+      - name: lb
+        image: go-balance-lb:local
+        imagePullPolicy: IfNotPresent
+        env:
+          - name: PORT
+            value: "3000"
+          - name: SERVER_LIST
+            value: "http://app1:3001,http://app2:3002,http://app3:3003,http://app4:3004"
+        ports:
+          - containerPort: 3000
+        resources:
+          requests:
+            cpu: "0.1"
+            memory: "25Mi"
+          limits:
+            cpu: "0.2"
+            memory: "50Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lb
+  namespace: go-balance
+spec:
+  selector:
+    app: lb
+  ports:
+    - name: http
+      port: 3000
+      targetPort: 3000

@@ -1,7 +1,7 @@
 package healthcheck
 
 import (
-	serverpool "go-balancer/lb/server-pool"
+	serverpool "go-balancer/server-pool"
 	"log"
 	"net"
 	"net/url"

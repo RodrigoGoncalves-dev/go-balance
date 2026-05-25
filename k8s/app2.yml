@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app2
+  namespace: go-balance
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app2
+  template:
+    metadata:
+      labels:
+        app: app2
+    spec:
+      containers:
+        - name: app
+          image: go-balance-app:local
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: SERVER_PORT
+              value: "3002"
+          ports:
+            - containerPort: 3002
+          resources:
+            resources:
+            requests:
+              cpu: "0.135"
+              memory: "25Mi"
+            limits:
+              cpu: "0.27"
+              memory: "50Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app2
+  namespace: go-balance
+spec:
+  selector:
+    app: app2
+  ports:
+    - name: http
+      port: 3002
+      targetPort: 3002

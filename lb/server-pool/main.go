@@ -1,7 +1,7 @@
 package serverpool
 
 import (
-	"go-balancer/lb/backend"
+	"go-balancer/backend"
 	"sync"
 )
 

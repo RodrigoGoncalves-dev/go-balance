@@ -1,8 +1,8 @@
 package loadbalancer
 
 import (
-	"go-balancer/lb/backend"
-	serverpool "go-balancer/lb/server-pool"
+	"go-balancer/backend"
+	serverpool "go-balancer/server-pool"
 	"log"
 	"net/http"
 	"net/http/httputil"

@@ -4,7 +4,7 @@ ENV CGO_ENABLED=0
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-RUN go build -o /app/lb ./lb/main.go
+RUN go build -o /app/lb ./main.go
 
 FROM scratch
 WORKDIR /app
