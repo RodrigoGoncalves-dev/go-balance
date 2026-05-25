@@ -1,8 +1,8 @@
 services:
   lb:
     build:
-      context: .
-      dockerfile: lb/Dockerfile
+      context: ./lb
+      dockerfile: Dockerfile
     container_name: lb
     ports:
       - "3000:3000"

@@ -1,7 +1,7 @@
 CLUSTER_NAME=go-balance
 NAMESPACE=go-balance
-APP_IMAGE=go-balance-app:fake
-LB_IMAGE=go-balance-lb:fake
+APP_IMAGE=go-balance-app:local
+LB_IMAGE=go-balance-lb:local
 
 .PHONY: cluster-create
 cluster-create:
@@ -14,7 +14,7 @@ cluster-delete:
 .PHONY: docker-build
 docker-build:
 	docker build -t $(APP_IMAGE) ./app
-	docker build -t $(LB_IMAGE) -f ./lb/Dockerfile .
+	docker build -t $(LB_IMAGE) ./lb
 
 .PHONY: image-import
 image-import:
